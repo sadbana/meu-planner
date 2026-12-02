@@ -18,6 +18,7 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Confirmar } from '../../components/Modal';
+import { DesenhoLapis, TituloPagina } from '../../components/Rabiscos';
 import { IconeArrastar, IconeLixeira, IconeMais } from '../../components/Icones';
 import { useDados } from '../../lib/dados';
 import type { BlocoLousa } from '../../lib/tipos';
@@ -58,6 +59,7 @@ function Bloco({
       style={{ transform: CSS.Translate.toString(transform), transition }}
       aria-label={bloco.titulo || 'Bloco sem título'}
     >
+      <span className="fita fita--bloco" aria-hidden="true" />
       <header className="bloco__topo">
         <button
           ref={setActivatorNodeRef}
@@ -132,12 +134,13 @@ export function Lousa() {
   return (
     <div className="pagina">
       <header className="pagina__topo">
-        <h1 className="pagina__titulo">Lousa</h1>
+        <TituloPagina>Lousa</TituloPagina>
         {blocos.length > 1 && <p className="pagina__dica">Arraste pela alça ⠿ para reorganizar.</p>}
       </header>
 
       {blocos.length === 0 ? (
         <div className="estado-vazio">
+          <DesenhoLapis tamanho={64} />
           <p>Sua lousa está vazia. Crie um bloco para ideias, listas ou anotações longas.</p>
           <button type="button" className="botao botao--primario" onClick={novo}>
             <IconeMais tamanho={20} /> Novo bloco

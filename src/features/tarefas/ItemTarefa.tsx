@@ -21,7 +21,7 @@ export function ItemTarefa({ tarefa: t, hoje, aoAlternar, aoAbrir }: Props) {
         />
         <span className="caixa__visual" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="18" height="18">
-            <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M6.5 6.5c3.6 3.4 7.4 7.6 11 11M17.5 6c-3.8 3.9-7.3 7.8-11 11.5" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
           </svg>
         </span>
       </label>

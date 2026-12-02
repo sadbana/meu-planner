@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { IconeAlfinete, IconeMais } from '../../components/Icones';
+import { DesenhoNotas, TituloPagina } from '../../components/Rabiscos';
 import { useDados } from '../../lib/dados';
 import {
   ALTURA_POSTIT,
@@ -11,6 +12,7 @@ import {
   posicaoNaTela,
   proximaPosicao,
   pxParaPct,
+  inclinacao,
 } from '../../lib/postits';
 import type { PostIt } from '../../lib/tipos';
 import { FormPostIt } from './FormPostIt';
@@ -112,13 +114,14 @@ export function PostIts() {
   return (
     <div className="pagina">
       <header className="pagina__topo">
-        <h1 className="pagina__titulo">Post-its</h1>
+        <TituloPagina>Post-its</TituloPagina>
         {dados.postits.length > 0 && <p className="pagina__dica">Arraste para mover. Toque para editar.</p>}
       </header>
 
       <div ref={quadro} className="quadro" style={{ height: altura }}>
         {dados.postits.length === 0 && (
           <div className="estado-vazio quadro__vazio">
+            <DesenhoNotas tamanho={64} />
             <p>Nenhum post-it ainda. Crie notas rápidas e espalhe pelo quadro.</p>
             <button type="button" className="botao botao--primario" onClick={() => setEditando('novo')}>
               <IconeMais tamanho={20} /> Novo post-it
@@ -141,6 +144,7 @@ export function PostIts() {
                   minHeight: ALTURA_POSTIT,
                   zIndex: emArraste?.moveu ? 999 : p.z,
                   background: corDoPostIt(p.cor),
+                  rotate: emArraste?.moveu ? '0deg' : `${inclinacao(p.id)}deg`,
                 }}
                 onPointerDown={(e) => aoPressionar(e, p)}
                 onPointerMove={aoMover}
@@ -154,8 +158,9 @@ export function PostIts() {
                 }}
                 aria-label={`Post-it: ${p.texto}${p.fixado ? ' (fixado na página Hoje)' : ''}. Enter para editar, setas para mover.`}
               >
+                <span className="fita fita--postit" aria-hidden="true" />
                 {p.fixado && (
-                  <span className="postit__alfinete" aria-hidden="true">
+                  <span className="postit__alfinete" aria-hidden="true" title="Fixado na página Hoje">
                     <IconeAlfinete tamanho={18} />
                   </span>
                 )}

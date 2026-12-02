@@ -47,7 +47,14 @@ export function App() {
             Não foi possível salvar as últimas alterações neste aparelho. O armazenamento pode estar cheio.
           </p>
         )}
-        {aba === 'hoje' && <Hoje />}
+        {aba === 'hoje' && (
+          <Hoje
+            aoAbrirDia={(iso) => {
+              setAgenda({ visao: 'dia', data: iso });
+              window.location.hash = '#/agenda';
+            }}
+          />
+        )}
         {aba === 'agenda' && <Agenda estado={agenda} aoMudar={setAgenda} />}
         {aba === 'tarefas' && <Tarefas />}
         {aba === 'lousa' && <Lousa />}

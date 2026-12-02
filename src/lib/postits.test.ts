@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alturaQuadro, limitarPosicao, posicaoNaTela, proximaPosicao, pxParaPct } from './postits';
+import { alturaQuadro, inclinacao, limitarPosicao, posicaoNaTela, proximaPosicao, pxParaPct } from './postits';
 
 describe('posição dos post-its', () => {
   it('não deixa sair pelas laterais nem pelo topo', () => {
@@ -27,5 +27,14 @@ describe('posição dos post-its', () => {
   it('o quadro cresce para caber os post-its', () => {
     expect(alturaQuadro([], 500)).toBe(500);
     expect(alturaQuadro([{ y: 900 }], 500)).toBe(1200);
+  });
+});
+
+describe('inclinação', () => {
+  it('é sempre a mesma para o mesmo post-it e fica entre -2,5° e 2,5°', () => {
+    expect(inclinacao('abc')).toBe(inclinacao('abc'));
+    const valores = ['a', 'b', 'c', 'p1', 'p2', 'p3', 'p4', '9f1e-77'].map(inclinacao);
+    expect(valores.every((v) => v >= -2.5 && v <= 2.5)).toBe(true);
+    expect(new Set(valores).size).toBeGreaterThan(5);
   });
 });

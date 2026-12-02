@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Confirmar } from '../../components/Modal';
+import { DesenhoLista, TituloPagina } from '../../components/Rabiscos';
 import { useAgora } from '../../hooks/useAgora';
 import { paraISO } from '../../lib/datas';
 import { useDados } from '../../lib/dados';
@@ -66,7 +67,7 @@ export function Tarefas() {
   return (
     <div className="pagina">
       <header className="pagina__topo">
-        <h1 className="pagina__titulo">Tarefas</h1>
+        <TituloPagina>Tarefas</TituloPagina>
       </header>
 
       <form className="nova-tarefa" onSubmit={adicionar}>
@@ -122,7 +123,10 @@ export function Tarefas() {
       </div>
 
       {lista.length === 0 ? (
-        <p className="texto-vazio">{vazio}</p>
+        <div className="vazio-desenhado">
+          <DesenhoLista tamanho={64} />
+          <p>{vazio}</p>
+        </div>
       ) : (
         <ul className="lista-tarefas">
           {lista.map((t) => (

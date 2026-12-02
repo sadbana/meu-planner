@@ -18,6 +18,9 @@
   --altura-nav: 64px;
   --largura-nav: 220px;
   --fonte: 'Nunito Variable', 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte-mao: 'Caveat Variable', 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  --ponto: #d3e3d3; /* pontinhos do papel */
+  --fita: rgb(15 77 15 / 0.16); /* washi tape translúcida */
   color-scheme: light;
 }
 
@@ -34,7 +37,11 @@ html {
 
 body {
   margin: 0;
-  background: var(--fundo);
+  background-color: var(--fundo);
+  /* papel pontilhado de bullet journal */
+  background-image: radial-gradient(var(--ponto) 1.1px, transparent 1.3px);
+  background-size: 24px 24px;
+  background-position: 12px 12px;
   color: var(--texto);
   font-family: var(--fonte);
   font-size: 16px;
@@ -91,8 +98,10 @@ button {
 }
 
 .pagina__titulo {
-  font-size: 1.75rem;
-  font-weight: 800;
+  font-family: var(--fonte-mao);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .texto-vazio {
@@ -819,10 +828,21 @@ button {
   background: var(--verde-suave);
   box-shadow: inset 0 0 0 2px var(--verde);
 }
+.mes__numero {
+  position: relative;
+}
 .mes__dia--hoje .mes__numero {
-  background: var(--verde);
-  color: #fff;
-  font-weight: 800;
+  color: var(--verde);
+  font-weight: 900;
+  font-size: 1.1rem;
+}
+.mes__circulo {
+  position: absolute;
+  inset: -6px -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 12px);
+  color: var(--verde);
+  pointer-events: none;
 }
 .mes__pontos {
   display: flex;
@@ -1184,9 +1204,8 @@ button {
   position: relative;
   background: #fff;
   border: 1px solid var(--verde-borda);
-  border-radius: var(--raio);
-  box-shadow: var(--sombra);
-  overflow: hidden;
+  border-radius: 3px 3px 14px 3px;
+  box-shadow: 0 1px 2px rgb(15 77 15 / 0.1), 0 8px 18px -8px rgb(15 77 15 / 0.18);
 }
 .bloco--arrastando {
   z-index: 10;
@@ -1197,9 +1216,9 @@ button {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 6px 6px 6px 4px;
-  background: var(--verde-nevoa);
-  border-bottom: 2px solid var(--verde-borda);
+  padding: 14px 6px 2px 4px;
+  background: #fff;
+  border-radius: 3px 3px 0 0;
 }
 .bloco__alca {
   cursor: grab;
@@ -1213,17 +1232,18 @@ button {
   flex: 1;
   min-width: 0;
   min-height: 44px;
-  padding: 6px 8px;
+  padding: 2px 8px;
   border: 0;
   border-radius: var(--raio-pequeno);
   background: transparent;
   color: var(--verde);
-  font-size: 1.1rem;
-  font-weight: 800;
+  font-family: var(--fonte-mao);
+  font-size: 1.75rem;
+  font-weight: 700;
 }
 .bloco__titulo::placeholder {
   color: var(--verde-medio);
-  font-weight: 700;
+  font-weight: 500;
 }
 .bloco__titulo:focus {
   outline: none;
@@ -1278,14 +1298,15 @@ button {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 16px 14px 14px;
-  border: 1px solid rgb(15 77 15 / 0.35);
-  border-top: 6px solid rgb(15 77 15 / 0.22);
-  border-radius: 4px 4px 14px 4px;
+  padding: 22px 14px 14px;
+  border: 1px solid rgb(15 77 15 / 0.28);
+  border-radius: 2px 2px 18px 2px;
   color: var(--verde);
   text-align: left;
-  font-weight: 700;
-  line-height: 1.4;
+  font-family: var(--fonte-mao);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.15;
   box-shadow: 0 1px 2px rgb(15 77 15 / 0.12), 0 6px 14px rgb(15 77 15 / 0.1);
   touch-action: none;
   user-select: none;
@@ -1299,7 +1320,7 @@ button {
 }
 .postit--arrastando {
   cursor: grabbing;
-  transform: rotate(-2deg) scale(1.03);
+  transform: scale(1.04);
   box-shadow: var(--sombra-alta);
   transition: none;
 }
@@ -1313,13 +1334,11 @@ button {
 }
 .postit__alfinete {
   position: absolute;
-  top: 4px;
-  right: 6px;
+  bottom: 6px;
+  right: 8px;
   color: var(--verde);
 }
-.postit__alfinete + .postit__texto {
-  padding-right: 18px;
-}
+
 
 /* Editor do post-it */
 .postit-previa {
@@ -1543,23 +1562,30 @@ button {
   position: relative;
   width: 100%;
   min-height: 120px;
-  padding: 14px 26px 12px 12px;
-  border: 1px solid rgb(15 77 15 / 0.35);
-  border-top: 5px solid rgb(15 77 15 / 0.22);
-  border-radius: 4px 4px 12px 4px;
+  padding: 22px 14px 12px;
+  border: 1px solid rgb(15 77 15 / 0.28);
+  border-radius: 2px 2px 16px 2px;
   color: var(--verde);
-  font-weight: 700;
-  line-height: 1.4;
+  font-family: var(--fonte-mao);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.15;
   text-align: left;
   box-shadow: 0 1px 2px rgb(15 77 15 / 0.12), 0 4px 10px rgb(15 77 15 / 0.08);
 }
 .mini-postit .postit__texto {
   -webkit-line-clamp: 5;
 }
-.mini-postit__alfinete {
+.mini-postit::before {
+  content: '';
   position: absolute;
-  top: 4px;
-  right: 6px;
+  top: -9px;
+  left: 50%;
+  width: 56px;
+  height: 18px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: repeating-linear-gradient(45deg, var(--fita) 0 6px, rgb(15 77 15 / 0.1) 6px 12px);
 }
 
 /* ============ Ajustes ============ */
@@ -1669,4 +1695,440 @@ button {
   gap: 8px;
   justify-content: flex-end;
   flex-wrap: wrap;
+}
+
+/* ======================================================================
+   Estilo bullet journal: letra de mão, fitas, rabiscos e símbolos
+   ====================================================================== */
+
+/* Título de página escrito à mão com rabisco por baixo */
+.titulo-mao {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+.titulo-mao::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -6px;
+  bottom: -4px;
+  height: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7c18-5 34 4 52-1s34-4 64 1' fill='none' stroke='%230F4D0F' stroke-width='2.6' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E")
+    no-repeat center / 100% 100%;
+}
+
+.titulo-secao {
+  font-family: var(--fonte-mao);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Fita adesiva (washi tape) */
+.fita {
+  position: absolute;
+  z-index: 2;
+  height: 20px;
+  pointer-events: none;
+  background: repeating-linear-gradient(-45deg, var(--fita) 0 6px, rgb(15 77 15 / 0.09) 6px 12px);
+  box-shadow: 0 1px 1px rgb(15 77 15 / 0.06);
+  /* bordas "rasgadas" */
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 100% 0, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 0 100%);
+}
+.fita--postit {
+  top: -10px;
+  left: 50%;
+  width: 64px;
+  translate: -50% 0;
+  rotate: -4deg;
+}
+.fita--bloco {
+  top: -10px;
+  left: 18px;
+  width: 84px;
+  rotate: -5deg;
+}
+.folha--fita::before,
+.folha--fita-direita::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -10px;
+  width: 90px;
+  height: 20px;
+  background: repeating-linear-gradient(-45deg, var(--fita) 0 6px, rgb(15 77 15 / 0.09) 6px 12px);
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 100% 0, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 0 100%);
+}
+.folha--fita::before {
+  left: 24px;
+  rotate: -4deg;
+}
+.folha--fita-direita::before {
+  left: auto;
+  right: 24px;
+  rotate: 5deg;
+}
+
+/* Folha de papel (cartões da página Hoje) */
+.folha {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px 12px;
+  background: #fff;
+  border: 1px solid var(--verde-borda);
+  border-radius: 3px 3px 16px 3px;
+  box-shadow: 0 1px 2px rgb(15 77 15 / 0.08), 0 10px 22px -12px rgb(15 77 15 / 0.22);
+}
+.folha__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.folha__contagem {
+  color: var(--verde-medio);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.folha__link {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 10px 0;
+  color: var(--verde);
+  font-weight: 700;
+  text-decoration: none;
+}
+.folha__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Cabeçalho do dia (página Hoje) */
+.dia-cabecalho {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 12px;
+  padding: calc(16px + env(safe-area-inset-top)) 0 4px;
+}
+.dia-cabecalho__data {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--verde);
+}
+.dia-cabecalho__numero {
+  font-family: var(--fonte-mao);
+  font-size: 5.2rem;
+  font-weight: 700;
+  line-height: 0.85;
+  font-variant-numeric: lining-nums;
+}
+.dia-cabecalho__textos {
+  display: flex;
+  flex-direction: column;
+  padding-left: 12px;
+  border-left: 2px solid var(--verde-borda);
+}
+.dia-cabecalho__semana {
+  font-family: var(--fonte-mao);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.dia-cabecalho__mes {
+  color: var(--verde-medio);
+  font-weight: 700;
+}
+.dia-cabecalho__saudacao {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--verde-medio);
+}
+
+/* Faixa da semana */
+.faixa-semana {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  margin: 12px 0 24px;
+  padding: 6px 4px;
+  background: #fff;
+  border: 1px dashed var(--verde-contorno);
+  border-radius: 12px;
+}
+.faixa-semana__dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--texto);
+}
+.faixa-semana__dia:hover {
+  background: var(--verde-nevoa);
+}
+.faixa-semana__nome {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--verde-medio);
+}
+.faixa-semana__numero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 30px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+.faixa-semana__dia--hoje .faixa-semana__nome,
+.faixa-semana__dia--hoje .faixa-semana__numero {
+  color: var(--verde);
+  font-weight: 900;
+}
+.faixa-semana__circulo {
+  position: absolute;
+  inset: -4px -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 8px);
+  color: var(--verde);
+}
+.faixa-semana__marca {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.faixa-semana__marca--cheia {
+  background: var(--verde);
+}
+
+/* Linha do tempo de compromissos (bullet journal: ○ evento, × passou) */
+.linha-tempo {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.linha-tempo__item + .linha-tempo__item {
+  border-top: 1px dashed var(--verde-borda);
+}
+.linha-tempo__botao {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+}
+.linha-tempo__botao:hover {
+  background: var(--verde-nevoa);
+}
+.linha-tempo__simbolo {
+  color: var(--verde);
+  font-weight: 900;
+  font-size: 1.15rem;
+  text-align: center;
+}
+.linha-tempo__hora {
+  color: var(--verde);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.linha-tempo__texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.linha-tempo__titulo {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.linha-tempo__detalhe {
+  color: var(--verde-medio);
+  font-size: 0.88rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.linha-tempo__item--passado .linha-tempo__titulo,
+.linha-tempo__item--passado .linha-tempo__hora {
+  color: var(--verde-medio);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+.linha-tempo__item--atual .linha-tempo__botao {
+  background: var(--verde-suave);
+}
+.linha-tempo .selo {
+  position: static;
+  align-self: center;
+}
+
+/* Estado vazio com desenho */
+.vazio-desenhado {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0 4px;
+  color: var(--verde);
+}
+.vazio-desenhado p {
+  margin: 0;
+  color: var(--verde-medio);
+  font-family: var(--fonte-mao);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+.estado-vazio svg {
+  color: var(--verde);
+}
+
+/* Página Hoje: espaço para as fitas */
+.pagina--hoje .hoje__grade {
+  gap: 28px;
+}
+.pagina--hoje .hoje__postits {
+  margin-top: 32px;
+}
+.mini-postits {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 22px 16px;
+  padding-top: 12px;
+}
+
+/* Tarefas: caixa desenhada; concluída vira ✕ */
+.caixa__visual {
+  border-radius: 4px 6px 5px 7px;
+  border-width: 2.2px;
+}
+.caixa input:checked + .caixa__visual {
+  background: #fff;
+  color: var(--verde);
+}
+.caixa:hover input:checked + .caixa__visual {
+  background: var(--verde-suave);
+}
+.lista-tarefas .tarefa {
+  border-bottom-style: dashed;
+}
+
+/* Agenda: semana compacta, dias livres viram uma linha fina */
+.semana__dia--livre .semana__cabecalho {
+  align-items: center;
+  padding: 4px 0;
+}
+.semana__dia--livre .semana__data {
+  flex-direction: row;
+  gap: 6px;
+  min-height: 40px;
+  width: 56px;
+  background: transparent;
+}
+.semana__dia--livre .semana__numero {
+  font-size: 1.05rem;
+}
+.semana__dia--livre.semana__dia--hoje .semana__data {
+  background: var(--verde);
+}
+.semana__vazio {
+  padding-top: 0;
+  font-family: var(--fonte-mao);
+  font-size: 1.3rem;
+  color: var(--verde-medio);
+}
+.semana__dia {
+  border-bottom-style: dashed;
+}
+.semana__data {
+  border-radius: 8px 10px 8px 12px;
+}
+
+/* Grade do mês e do dia sobre papel branco */
+.mes__grade,
+.dia,
+.semana,
+.lista-tarefas,
+.navegacao-periodo {
+  background-color: #fff;
+}
+.semana,
+.lista-tarefas {
+  padding: 0 12px;
+  border: 1px solid var(--verde-borda);
+  border-radius: 3px 3px 14px 3px;
+}
+.lista-tarefas:empty {
+  display: none;
+}
+.folha .lista-tarefas,
+.cartao .lista-tarefas {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.navegacao-periodo {
+  padding: 8px;
+  border: 1px solid var(--verde-borda);
+  border-radius: 12px;
+}
+.navegacao-periodo__titulo {
+  font-family: var(--fonte-mao);
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+/* Barra de filtros e formulários: cartões de papel */
+.nova-tarefa {
+  background: #fff;
+  border-radius: 3px 3px 14px 3px;
+  box-shadow: 0 8px 18px -12px rgb(15 77 15 / 0.25);
+}
+.estado-vazio {
+  background: #fff;
+}
+
+/* Lousa: folhas coladas com fita */
+.lousa {
+  gap: 28px 20px;
+  padding-top: 10px;
+}
+.bloco__conteudo {
+  margin-top: 0;
+}
+
+/* Quadro de post-its: cortiça verde-clara pontilhada */
+.quadro {
+  padding-top: 6px;
+  background-color: var(--verde-nevoa);
+  background-image: radial-gradient(#c4d9c4 1.2px, transparent 1.4px);
+}
+.quadro__vazio {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .dia-cabecalho__numero {
+    font-size: 6.4rem;
+  }
+  .faixa-semana {
+    max-width: 640px;
+  }
 }

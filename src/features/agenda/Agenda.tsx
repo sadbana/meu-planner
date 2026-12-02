@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { IconeAnterior, IconeMais, IconeProximo } from '../../components/Icones';
+import { TituloPagina } from '../../components/Rabiscos';
 import { agruparPorDia, deISO, navegar, paraISO, tituloPeriodo } from '../../lib/datas';
 import type { Visao } from '../../lib/datas';
 import { useDados } from '../../lib/dados';
@@ -48,7 +49,7 @@ export function Agenda({ estado, aoMudar }: { estado: EstadoAgenda; aoMudar: (e:
   return (
     <div className="pagina pagina--agenda">
       <header className="pagina__topo">
-        <h1 className="pagina__titulo">Agenda</h1>
+        <TituloPagina>Agenda</TituloPagina>
         <div className="seletor" role="tablist" aria-label="Visão da agenda">
           {VISOES.map((v) => (
             <button

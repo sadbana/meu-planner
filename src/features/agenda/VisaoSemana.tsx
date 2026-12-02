@@ -20,7 +20,7 @@ export function VisaoSemana({ data, hoje, porDia, aoAbrir, aoVerDia, aoCriarNoDi
         const lista = porDia.get(iso) ?? [];
         const ehHoje = iso === hoje;
         return (
-          <li key={iso} className={`semana__dia${ehHoje ? ' semana__dia--hoje' : ''}`}>
+          <li key={iso} className={`semana__dia${ehHoje ? ' semana__dia--hoje' : ''}${lista.length === 0 ? ' semana__dia--livre' : ''}`}>
             <div className="semana__cabecalho">
               <button
                 type="button"
@@ -34,7 +34,7 @@ export function VisaoSemana({ data, hoje, porDia, aoAbrir, aoVerDia, aoCriarNoDi
               </button>
               <div className="semana__lista">
                 {lista.length === 0 ? (
-                  <span className="semana__vazio">Livre</span>
+                  <span className="semana__vazio">livre</span>
                 ) : (
                   lista.map((c) => <CartaoCompromisso key={c.id} compromisso={c} aoAbrir={aoAbrir} compacto />)
                 )}

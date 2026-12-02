@@ -1,6 +1,7 @@
 import { NOMES_DIAS_CURTOS, deISO, formatar, gradeDoMes } from '../../lib/datas';
 import type { Compromisso, DataISO } from '../../lib/tipos';
 import { CartaoCompromisso } from './CartaoCompromisso';
+import { CirculoMao } from '../../components/Rabiscos';
 
 interface Props {
   data: Date;
@@ -51,7 +52,10 @@ export function VisaoMes({ data, selecionado, hoje, porDia, aoSelecionar, aoAbri
                     lista.length ? `, ${lista.length} compromisso${lista.length > 1 ? 's' : ''}` : ''
                   }`}
                 >
-                  <span className="mes__numero">{dia.data.getDate()}</span>
+                  <span className="mes__numero">
+                    {dia.data.getDate()}
+                    {dia.iso === hoje && <CirculoMao className="mes__circulo" />}
+                  </span>
                   {lista.length > 0 && (
                     <>
                       <span className="mes__pontos" aria-hidden="true">
