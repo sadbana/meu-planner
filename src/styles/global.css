@@ -18,7 +18,7 @@
   --altura-nav: 64px;
   --largura-nav: 220px;
   --fonte: 'Nunito Variable', 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --fonte-mao: 'Caveat Variable', 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  --fonte-titulo: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
   --ponto: #d3e3d3; /* pontinhos do papel */
   --fita: rgb(15 77 15 / 0.16); /* washi tape translúcida */
   color-scheme: light;
@@ -98,10 +98,11 @@ button {
 }
 
 .pagina__titulo {
-  font-family: var(--fonte-mao);
-  font-size: 2.6rem;
+  font-family: var(--fonte-titulo);
+  font-size: 2.1rem;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
 }
 
 .texto-vazio {
@@ -1237,8 +1238,8 @@ button {
   border-radius: var(--raio-pequeno);
   background: transparent;
   color: var(--verde);
-  font-family: var(--fonte-mao);
-  font-size: 1.75rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
   font-weight: 700;
 }
 .bloco__titulo::placeholder {
@@ -1303,10 +1304,10 @@ button {
   border-radius: 2px 2px 18px 2px;
   color: var(--verde);
   text-align: left;
-  font-family: var(--fonte-mao);
-  font-size: 1.45rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.25;
   box-shadow: 0 1px 2px rgb(15 77 15 / 0.12), 0 6px 14px rgb(15 77 15 / 0.1);
   touch-action: none;
   user-select: none;
@@ -1566,10 +1567,10 @@ button {
   border: 1px solid rgb(15 77 15 / 0.28);
   border-radius: 2px 2px 16px 2px;
   color: var(--verde);
-  font-family: var(--fonte-mao);
-  font-size: 1.35rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.25;
   text-align: left;
   box-shadow: 0 1px 2px rgb(15 77 15 / 0.12), 0 4px 10px rgb(15 77 15 / 0.08);
 }
@@ -1698,10 +1699,10 @@ button {
 }
 
 /* ======================================================================
-   Estilo bullet journal: letra de mão, fitas, rabiscos e símbolos
+   Estilo bullet journal: títulos serifados, fitas, rabiscos e símbolos
    ====================================================================== */
 
-/* Título de página escrito à mão com rabisco por baixo */
+/* Título de página com rabisco por baixo */
 .titulo-mao {
   position: relative;
   display: inline-block;
@@ -1719,10 +1720,10 @@ button {
 }
 
 .titulo-secao {
-  font-family: var(--fonte-mao);
-  font-size: 1.85rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.4rem;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 /* Fita adesiva (washi tape) */
@@ -1821,8 +1822,8 @@ button {
   color: var(--verde);
 }
 .dia-cabecalho__numero {
-  font-family: var(--fonte-mao);
-  font-size: 5.2rem;
+  font-family: var(--fonte-titulo);
+  font-size: 4.4rem;
   font-weight: 700;
   line-height: 0.85;
   font-variant-numeric: lining-nums;
@@ -1834,8 +1835,8 @@ button {
   border-left: 2px solid var(--verde-borda);
 }
 .dia-cabecalho__semana {
-  font-family: var(--fonte-mao);
-  font-size: 2.1rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.75rem;
   font-weight: 700;
   line-height: 1;
 }
@@ -1991,9 +1992,9 @@ button {
 .vazio-desenhado p {
   margin: 0;
   color: var(--verde-medio);
-  font-family: var(--fonte-mao);
-  font-size: 1.5rem;
-  line-height: 1.15;
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  line-height: 1.3;
 }
 .estado-vazio svg {
   color: var(--verde);
@@ -2048,8 +2049,8 @@ button {
 }
 .semana__vazio {
   padding-top: 0;
-  font-family: var(--fonte-mao);
-  font-size: 1.3rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
   color: var(--verde-medio);
 }
 .semana__dia {
@@ -2088,9 +2089,9 @@ button {
   border-radius: 12px;
 }
 .navegacao-periodo__titulo {
-  font-family: var(--fonte-mao);
-  font-size: 1.6rem;
-  line-height: 1.1;
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  line-height: 1.2;
 }
 
 /* Barra de filtros e formulários: cartões de papel */
@@ -2126,7 +2127,7 @@ button {
 
 @media (min-width: 900px) {
   .dia-cabecalho__numero {
-    font-size: 6.4rem;
+    font-size: 5.4rem;
   }
   .faixa-semana {
     max-width: 640px;

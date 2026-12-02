@@ -65,7 +65,7 @@ export function CirculoMao({ className }: { className?: string }) {
   );
 }
 
-/** Título de página escrito à mão com um rabisco por baixo. */
+/** Título de página com um rabisco desenhado à mão por baixo. */
 export function TituloPagina({ children, id }: { children: string; id?: string }) {
   return (
     <h1 className="pagina__titulo" id={id}>
